@@ -23,6 +23,17 @@ test('retains cover risk when the gallery meets the threshold', () => {
   assert.equal(row.status, Status.COVER);
 });
 
+test('explains labels as review signals and distinguishes upload rule from creator report', () => {
+  const html = readFileSync(new URL('../src/audit.html', import.meta.url), 'utf8');
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  assert.match(html, /Cover risk means the cover is explicitly marked unmarked and needs review/);
+  assert.match(html, /MakerWorld strongly encourages a real-print cover/);
+  assert.match(html, /MakerWorld states this minimum for uploads/);
+  assert.match(html, /that report does not establish a general rule/);
+  assert.match(readme, /not proof that it breaks the rule/);
+  assert.match(readme, /this is a user report, not a general rule from MakerWorld/);
+});
+
 test('flags two marked gallery photos independently of the marked cover', () => {
   const row = classifyDesign(fixtures.editBlocked);
   assert.equal(row.coverMarked, true);
