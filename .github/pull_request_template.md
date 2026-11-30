@@ -1,23 +1,23 @@
 ## Screenshots
-
-<!-- Required for UI changes and visual fixes. Otherwise write: Not applicable: <reason> -->
+Not applicable: this change adds a CI workflow and does not change the user interface.
 
 ## Recordings
-
-<!-- Required for interaction changes, animations, and flows. Otherwise write: Not applicable: <reason> -->
+Not applicable: this change adds a CI workflow and does not change interactions or animations.
 
 ## What changed
-
-<!-- Describe the change in very simple language. -->
+Added a GitHub Actions workflow that runs `npm test` for pull requests and pushes to `main`. It uses Node 22, read-only repository permissions, pinned action versions, and a 10-minute timeout. The Ubuntu runner includes `unzip`, which the package test uses.
 
 ## Before / After
-
-<!-- What the function or behavior was before, and what it is now. -->
+Before: tests ran only when someone ran them locally.
+After: GitHub Actions runs the existing test suite for pull requests and pushes to `main`.
 
 ## Alignment
+This closes the repository's missing CI check so changes to the audited photo logic and bundled download are checked automatically.
 
-<!-- Why this task was chosen and prioritized over other work. -->
+## Changelog
+- Added pull request and `main` push test automation.
 
 ## Testing
-
-<!-- How you verified the change. -->
+- `npm test`: 13 tests passed.
+- Confirmed the package test's `unzip` dependency exists on the GitHub-hosted Ubuntu runner.
+- `git diff --check`: passed.
