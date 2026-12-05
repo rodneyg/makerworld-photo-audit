@@ -45,3 +45,15 @@ The replay uses fixture profile HTML and live Bambu Lab design metadata. The sto
 - ZIP for upload in `dist/`
 - Listing copy, a 1280×800 screenshot and a 440×280 tile in `store/`
 - Static privacy policy in `privacy/index.html`. Use `privacy/` as the static project root on Vercel if deploying it later.
+
+## Status
+
+<!-- STATUS:START -->
+Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
+<!-- STATUS:END -->
+
+## What's new
+
+<!-- WHATS-NEW:START -->
+- 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
+<!-- WHATS-NEW:END -->
